@@ -11,3 +11,12 @@ Alamat: https://irawanadis.github.io/osce-kfr/
 - **Komputer (Chrome/Edge):** ikon Instal di bilah alamat.
 
 Buka sekali saat online sampai selesai dimuat (sekitar 10 MB) sebelum dipakai offline.
+
+## Mengubah animasi 3D
+
+`scene.js` dibuat dari `src/scene.src.js`:
+
+```
+npm i three@0.188.0 esbuild
+npx esbuild src/scene.src.js --bundle --minify --format=iife --global-name=OSCEScene --legal-comments=eof --outfile=scene.js
+```

@@ -1,10 +1,11 @@
 'use strict';
 
-const cacheName = 'osce-kfr-app-v1';
+const cacheName = 'osce-kfr-app-v2';
 const appRoot = new URL('./', self.location.href).pathname;
 const appFiles = [
   appRoot,
   appRoot + 'install.js',
+  appRoot + 'scene.js',
   appRoot + 'manifest.webmanifest',
   appRoot + 'icons/osce-kfr-64.png',
   appRoot + 'icons/osce-kfr-180.png',
