@@ -2096,6 +2096,9 @@ STATIONS.push({"id":"DAN-033","code":"Station 118","set":"Station Tambahan","nam
  arm.sections.find(function(sec){return sec.id==='AAP';}).groups[0].items[0].q='Explain the parts of the above-elbow prosthesis.';
 })();
 /* ---------- station index ---------- */
+/* Not shown: the source has no clinical case for these (DAN-030: Ashworth score unreadable). Full set: repo osce-kfr-arsip. */
+var INCOMPLETE=['DAN-023','DAN-024','DAN-025','DAN-027','DAN-028','DAN-029','DAN-030','DAN-032','DAN-033'];
+STATIONS=STATIONS.filter(function(s){return INCOMPLETE.indexOf(s.id)<0;});
 var ST={};STATIONS.forEach(function(s){ST[s.id]=s;
  s.allItems=[];s.sections.forEach(function(sec){sec.groups.forEach(function(g,gi){g.items.forEach(function(it,ii){it.key=it.stableKey||(sec.id+'|'+gi+'|'+ii);it.sec=sec.id;it.part=sec.part;it.gLabel=g.g;it.gTitle=g.t;s.allItems.push(it);});});
   sec.computedMax=0;sec.groups.forEach(function(g){g.items.forEach(function(it){if(!it.penalty)sec.computedMax+=it.b*5;});});});
