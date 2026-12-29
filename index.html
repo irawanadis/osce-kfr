@@ -505,7 +505,7 @@ body{background:var(--canvas);color:var(--ink);-webkit-tap-highlight-color:trans
 
 /* Type */
 .main h1{font-size:34px;font-weight:700;letter-spacing:-.028em;line-height:1.15;margin-block:0 18px}
-.main>h1{color:#fff}.main>h1+.sub{margin-block:-10px 22px;color:#ffe3c4}.main>h1+.sub{padding-right:max(0px,calc(100% - 70ch))}.main>.sub+.row label.f{color:#ffe3c4}.main:has(>.sub){--band:220px;background-image:linear-gradient(90deg,#271438e6,#271438b3 55%,#27143826),var(--window)}
+.main>h1{color:#fff}.main>h1+.sub{margin-block:-10px 22px;color:#ffe3c4}.main>h1+.sub{text-align:justify;text-align-last:start;text-wrap:pretty;hyphens:auto;overflow-wrap:break-word}.main>.sub+.row label.f{color:#ffe3c4}.main:has(>.sub){--band:220px;background-image:linear-gradient(90deg,#271438e6,#271438b3 55%,#27143826),var(--window)}
 .main h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-block:34px 12px}
 .main h3{font-size:17px;font-weight:600;letter-spacing:-.012em}
 .main>h1:first-child{margin-bottom:18px}
@@ -567,6 +567,7 @@ td{border-color:var(--line);padding:12px}tbody tr:last-child td{border-bottom:0}
 .scene3d.flying{position:fixed;z-index:40;pointer-events:none}
 .scene3d canvas{display:block;width:100%;height:100%}
 .scene3d:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#271438d9,#27143894 45%,#27143800 78%)}
+.main:has(>.sub)>.scene3d:after{background:linear-gradient(0deg,#271438e6,#271438b3 45%,#27143800 85%),linear-gradient(90deg,#271438b3,#27143800 78%)}
 .scene3d:after{transition:opacity .6s}.scene3d.flying:after{opacity:0}
 .main:not([data-view=dash]):not([data-view=guide]){--band:228px;padding-top:98px}
 .main[data-view=dash],.main[data-view=dash]:has(>.sub){--band:340px;padding-top:172px}
@@ -718,7 +719,7 @@ td{border-color:var(--line);padding:12px}tbody tr:last-child td{border-bottom:0}
 @media(max-width:700px){
  .main:not([data-view=dash]):not([data-view=guide]){--band:214px;padding-top:76px}.main:not([data-view=dash]):has(>.sub){--band:264px}
  .main[data-view=dash],.main[data-view=dash]:has(>.sub){--band:290px;padding-top:166px}
- .main[data-view=valid]:has(>.sub){--band:300px!important}
+ .main[data-view=valid]:has(>.sub){--band:330px!important}
  .main[data-view=dash]>h1{font-size:36px}.main[data-view=dash]>.sub{font-size:15px;margin-bottom:26px}
  .scene3d:after{background:linear-gradient(0deg,#271438cc,#27143859 60%,#27143826)}
 }
