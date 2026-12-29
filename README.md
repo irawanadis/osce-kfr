@@ -1,0 +1,13 @@
+# OSCE KFR
+
+Aplikasi belajar OSCE KFR (PWA): bisa dipasang di HP atau komputer dan dibuka offline.
+
+Alamat: https://irawanadis.github.io/osce-kfr/
+
+## Cara memasang
+
+- **Android (Chrome):** menu ⋮ → Tambahkan ke layar utama → Instal.
+- **iPhone/iPad (Safari):** Bagikan → Tambahkan ke Layar Utama.
+- **Komputer (Chrome/Edge):** ikon Instal di bilah alamat.
+
+Buka sekali saat online sampai selesai dimuat (sekitar 10 MB) sebelum dipakai offline.
