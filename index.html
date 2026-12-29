@@ -2,8 +2,8 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OSCE KFR – Interactive Scoring &amp; Learning System</title>
 <meta name="apple-mobile-web-app-title" content="OSCE KFR">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/osce-kfr-64.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/osce-kfr-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/osce-kfr-v2-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/osce-kfr-v2-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#271438">
 <script defer src="install.js"></script>
@@ -275,11 +275,6 @@ th{background:var(--panel);font-size:12px;color:var(--ink2);font-weight:600;posi
 .narr-t li{margin:4px 0;padding-inline-start:2px}
 .narr-step{margin:4px 0;font-size:14px;color:var(--navy)}
 .answer-transition{font-weight:600}
-.study-tools{position:sticky;top:0;z-index:4;background:#f7f9fc;padding:7px 0;margin-bottom:8px;transition:transform 220ms ease,opacity 180ms ease}
-.study-tools.is-scrolled-away:not(:has(:focus-visible)){transform:translateY(-100%);opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.study-tools{transition:none}}
-.study-tools .btn{white-space:nowrap}
-.study-tools-status{flex-basis:100%}.study-tools-status:empty{display:none}
 
 .learning-procedure-question{background:var(--blue-l);border-left:3px solid var(--blue);border-radius:4px;color:var(--navy);font-size:15px;margin:12px 0 8px;padding:8px 12px}
 tr.osce-group-row td{background:#eaf0f8;color:var(--navy2);border-top:2px solid #c9d6ea}
@@ -350,8 +345,6 @@ button{transition:background .15s,box-shadow .15s}button:focus-visible,input:foc
 .narr-step{font-size:13px}
 .lcard .lh{padding:8px 10px}
 .lnote{padding:8px 10px}
-.study-tools{gap:6px}
-.study-tools .btn{padding:5px 8px}
 .main input[type=text],.main input[type=search],.main select,.main textarea{font-size:13px}
 :root{--blue:#245fcc;--blue-d:#164baf;--blue-l:#e8f0ff;--line:#dbe4f0;--ink:#162435;--ink2:#405167;--muted:#62738b}
 @media(max-width:1024px){
@@ -371,19 +364,11 @@ button{transition:background .15s,box-shadow .15s}button:focus-visible,input:foc
  .main .current-station{font-size:15px}
  .question-card,.narr-t{font-size:12.5px}
  .learning-tabs button{min-height:36px}
- .station-nav .btn,.study-tools .btn{min-height:36px}
+ .station-nav .btn{min-height:36px}
  .main input[type=text],.main input[type=search],.main input[type=number],.main select,.main textarea{font-size:16px}
 }
 @media screen{
- [data-theme="dark"] .study-tools button[data-study-color]{color:#162435;border-color:var(--study-border);background:var(--study-fill)}
- [data-theme="dark"] .study-tools button[data-study-color]:hover{filter:brightness(1.07)}
- [data-theme="dark"] mark[data-study-color]{color:#162435;background:var(--study-fill)}
 }
-[data-study-color="yellow"]{--study-fill:#ffed9a;--study-border:#d8b942}
-[data-study-color="green"]{--study-fill:#b5edcb;--study-border:#63b789}
-[data-study-color="blue"]{--study-fill:#b6dfff;--study-border:#6ca5d1}
-.study-tools button[data-study-color],mark[data-study-color]{color:#162435;background:var(--study-fill)}
-.study-tools button[data-study-color]{border-color:var(--study-border)}
 
 /* Password screen */
 #osce-access{
@@ -476,8 +461,8 @@ body{background:var(--canvas);color:var(--ink);-webkit-tap-highlight-color:trans
 .app ::selection{background:#ffc48c;color:#271438}.app{accent-color:var(--action);caret-color:var(--tint);scrollbar-color:var(--muted) transparent}
 .side{grid-column:1;grid-row:1/3;padding:18px 12px;border:0;background:linear-gradient(180deg,#271438 0,#3a1f4d 60%,#5a2b52 100%);color:#fff;scrollbar-width:none}
 .side-brand{display:flex;align-items:center;gap:11px;padding:2px 8px 20px}
-.side-brand img{width:42px;height:42px;border-radius:11px}
-.side-brand b{display:block;font-family:var(--display);font-size:20px;font-weight:850;letter-spacing:-.035em;line-height:1.15}.side-brand small{font-size:12.5px;color:#ffe3c4}
+.side-brand img{width:52px;height:52px;border-radius:13px;box-shadow:0 0 0 1px #ffffff2b}
+.side-brand b{display:block;font-family:var(--display);font-size:20px;font-weight:850;letter-spacing:-.02em;word-spacing:.08em;line-height:1.15}.side-brand small{font-size:12.5px;color:#ffe3c4}
 .side button{gap:12px;min-height:46px;padding:6px 8px;border-radius:14px;font-size:15px;font-weight:500;color:#f3e4ef}
 .side button:hover{background:#ffffff14}
 .side button.on{background:#ffffff26;color:#fff;font-weight:600}
@@ -619,10 +604,6 @@ td{border-color:var(--line);padding:12px}tbody tr:last-child td{border-bottom:0}
 .learning-tabs button{flex:1 1 0;min-height:38px;padding:6px 10px;border:0;border-radius:999px;color:var(--ink);font-size:14px;font-weight:500}
 .learning-tabs button.on{background:var(--raised);color:var(--ink);font-weight:600;box-shadow:0 2px 8px #0000001f}
 .learning-progress{color:var(--muted)}.learning-progress .bar{max-width:none!important}
-.study-tools{top:56px;width:fit-content;margin-block:0 14px;margin-inline:auto;padding:6px 8px;gap:10px;border-radius:999px;background:var(--glass);border:.5px solid var(--glass-line);box-shadow:var(--float);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
-.study-tools button[data-study-color]{width:36px;height:36px;min-height:36px;padding:0;font-size:0;border:3px solid var(--surface);border-radius:50%;box-shadow:0 0 0 1.5px var(--study-border)}
-.study-tools button[data-study-color]:hover:not(:disabled){background:var(--study-fill)}
-.study-tools-status{padding:0 8px 4px;text-align:center;color:var(--ink2)}
 .main>.reading-panel{max-width:min(1080px,100%)}
 .reading-panel{padding:22px 24px}
 .prose{border:0;background:none;padding:0!important;font-size:17px;line-height:1.65;color:var(--ink)}.prose>*{max-width:76ch}
@@ -2212,7 +2193,7 @@ function tile(color,svg){return el('span',{class:'tile',style:'--c:'+color},[el(
 var TABS=[['dash','Dashboard'],['all','Stations'],['learn','Learn'],['exam','Exam'],['results','Results']];
 var cur={view:'dash',learnSt:STATIONS[0].id,learnTab:'case',examSt:STATIONS[0].id,page:0,showAll:false,resCand:'',trendSt:''};
 function nav(v){cur.view=v;$('.side').classList.remove('open');renderSide();render();var m=$('.main');m.scrollTop=0;m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');}
-function renderSide(){var s=$('.side');s.innerHTML='';s.appendChild(el('div',{class:'side-brand'},[el('img',{src:'icons/osce-kfr-180.png',alt:''}),el('div',{},[el('b',{text:'OSCE KFR'}),el('small',{text:'Belajar dan penilaian'})])]));VIEWS.forEach(function(v){if(v[0]==='-'){s.appendChild(el('div',{class:'sep'}));return;}
+function renderSide(){var s=$('.side');s.innerHTML='';s.appendChild(el('div',{class:'side-brand'},[el('img',{src:'icons/osce-kfr-v2-180.png',alt:''}),el('div',{},[el('b',{text:'OSCE KFR'}),el('small',{text:'Belajar dan penilaian'})])]));VIEWS.forEach(function(v){if(v[0]==='-'){s.appendChild(el('div',{class:'sep'}));return;}
  s.appendChild(el('button',{class:cur.view===v[0]?'on':'',onclick:function(){nav(v[0]);}},[tile(VIEW_COLORS[v[0]],ICONS[v[0]]),v[1]]));});
  var t=$('.tabbar');t.innerHTML='';TABS.forEach(function(v){var on=cur.view===v[0];
   t.appendChild(el('button',{class:on?'on':'','aria-current':on?'page':null,onclick:function(){nav(v[0]);}},[icon(v[0]),v[1]]));});}
@@ -3453,122 +3434,6 @@ function learningStationPicker(st){
  return el('div',{class:'learning-picker-row'},[el('span',{text:'Station no. · Age · Condition · Procedure'}),picker]);
 }
 
-function studyTextNodes(scope){
- var walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
- var nodes=[],node;
- while((node=walker.nextNode())){
-  if(!node.parentElement.closest('button, input, textarea, select'))nodes.push(node);
- }
- return nodes;
-}
-
-function studyExcerpt(nodes){
- return nodes.map(function(node){return node.data;}).join('');
-}
-
-function paintStudyMarks(scope,marks){
- scope.querySelectorAll('mark[data-study-color]').forEach(function(mark){
-  mark.replaceWith(document.createTextNode(mark.textContent));
- });
- scope.normalize();
- if(!Array.isArray(marks)||!marks.length)return;
- var nodes=studyTextNodes(scope),text=studyExcerpt(nodes);
- var valid=marks.map(function(mark){
-  if(!mark||typeof mark.text!=='string'||!mark.text||text.slice(mark.start,mark.end)===mark.text)return mark;
-  var first=text.indexOf(mark.text);
-  if(first<0||first!==text.lastIndexOf(mark.text))return null;
-  mark.start=first;
-  mark.end=first+mark.text.length;
-  return mark;
- }).filter(function(mark){
-  return mark&&['yellow','green','blue'].includes(mark.color)&&Number.isInteger(mark.start)&&
-   Number.isInteger(mark.end)&&mark.start>=0&&mark.end>mark.start&&mark.end<=text.length&&
-   text.slice(mark.start,mark.end)===mark.text;
- });
- var offset=0;
- nodes.forEach(function(node){
-  var start=offset,end=offset+node.length;
-  offset=end;
-  var hits=valid.filter(function(mark){return mark.start<end&&mark.end>start;});
-  if(!hits.length)return;
-  var parts=[start,end];
-  hits.forEach(function(mark){parts.push(Math.max(start,mark.start),Math.min(end,mark.end));});
-  parts=Array.from(new Set(parts)).sort(function(a,b){return a-b;});
-  var frag=document.createDocumentFragment();
-  for(var i=0;i<parts.length-1;i++){
-   var left=parts[i],right=parts[i+1],chunk=text.slice(left,right);
-   var hit=null;
-   for(var j=hits.length-1;j>=0;j--){
-    if(hits[j].start<=left&&hits[j].end>=right){hit=hits[j];break;}
-   }
-   frag.appendChild(hit?el('mark',{'data-study-color':hit.color,text:chunk}):document.createTextNode(chunk));
-  }
-  node.replaceWith(frag);
- });
-}
-
-function studyHighlighter(root,practice){
- var toolbar=el('div',{class:'row study-tools',role:'group','aria-label':'Stabilo'});
- var status=el('div',{class:'small muted study-tools-status',role:'status'});
- var savedRange=null;
- var scopes=Array.from(root.querySelectorAll('[data-study-scope]'));
- var marks=practice.highlights;
- if(!marks||typeof marks!=='object'||Array.isArray(marks))marks={};
- scopes.forEach(function(scope){paintStudyMarks(scope,marks[scope.dataset.studyScope]);});
-
- function rememberSelection(){
-  var selection=window.getSelection();
-  if(selection&&selection.rangeCount&&!selection.isCollapsed){
-   var range=selection.getRangeAt(0);
-   savedRange=root.contains(range.commonAncestorContainer)?range.cloneRange():null;
-   if(savedRange)toolbar.classList.remove('is-scrolled-away');
-  }
- }
- root.addEventListener('pointerup',rememberSelection);
- root.addEventListener('keyup',rememberSelection);
-
- function update(color){
-  rememberSelection();
-  var range=savedRange;
-  var scope=range&&scopes.find(function(candidate){
-   return candidate.contains(range.startContainer)&&candidate.contains(range.endContainer);
-  });
-  if(!scope||range.collapsed||!range.toString().trim()){
-   status.textContent='Pilih teks dalam satu blok kasus, pertanyaan, atau checklist terlebih dahulu.';
-   return;
-  }
-  var nodes=studyTextNodes(scope),text=studyExcerpt(nodes),start=0,end=0;
-  nodes.forEach(function(node){
-   if(range.comparePoint(node,0)<0)start+=range.startContainer===node?range.startOffset:node.length;
-   if(range.comparePoint(node,node.length)<=0)end+=node.length;
-   else if(range.endContainer===node)end+=range.endOffset;
-  });
-  if(end<=start||!text.slice(start,end).trim()){
-   status.textContent='Pilih teks materi yang ingin disorot.';
-   return;
-  }
-  var key=scope.dataset.studyScope;
-  var current=Array.isArray(marks[key])?marks[key].filter(Boolean):[];
-  if(color)current.push({start:start,end:end,color:color,text:text.slice(start,end)});
-  else current=current.filter(function(mark){return mark.start>=end||mark.end<=start;});
-  marks[key]=current;
-  practice.highlights=marks;
-  window.getSelection()?.removeAllRanges();
-  savedRange=null;
-  paintStudyMarks(scope,current);
-  save();
-  status.textContent=(color?'Sorotan ditambahkan.':'Sorotan pada pilihan dihapus.')+
-   (storageOK?'':' Penyimpanan lokal tidak tersedia di browser ini.');
- }
-
- [['yellow','Kuning'],['green','Hijau'],['blue','Biru'],['','Hapus sorotan']].forEach(function(choice){
-  toolbar.appendChild(el('button',{type:'button',class:'btn s','data-study-color':choice[0]||null,text:choice[1],
-   onpointerdown:rememberSelection,onclick:function(){update(choice[0]);}}));
- });
- toolbar.appendChild(status);
- return toolbar;
-}
-
 function vLearn(m){m.appendChild(el('h1',{text:'Learning Mode'}));
  var st=ST[cur.learnSt],p=prac(st.id);
  var head=el('div',{class:'learn-head'},[learningStationPicker(st)]);
@@ -3592,10 +3457,6 @@ function vLearn(m){m.appendChild(el('h1',{text:'Learning Mode'}));
  m.appendChild(el('div',{class:'row small learning-progress',style:'margin-bottom:12px'},[el('span',{text:'Learned: '+n+' / '+st.allItems.length}),el('div',{class:'bar',style:'flex:1;max-width:320px'},[el('i',{style:'width:'+(n/st.allItems.length*100)+'%;background:var(--green)'})])]));
  if(cur.learnTab==='case'){
   var reading=casePanel(st);
-  reading.querySelector('.prose').dataset.studyScope='case';
-  var questions=reading.querySelector('.question-list');
-  if(questions)questions.dataset.studyScope='questions';
-  m.appendChild(studyHighlighter(reading,p));
   m.appendChild(reading);
   var sf_=stationFigs(st);if(sf_)m.appendChild(sf_);
  }
@@ -3617,16 +3478,10 @@ function vLearn(m){m.appendChild(el('h1',{text:'Learning Mode'}));
     }
     if(g.g||title)checklist.appendChild(el('div',{class:'checklist-prose',style:'font-weight:700;margin:8px 0 6px;color:var(--navy2)',text:(g.g?g.g+'. ':'')+title}));
     g.items.forEach(function(it){
-     var card=learnCard(st,it,p,practice);
-     if(!practice)card.dataset.studyScope='check:'+it.key;
-     checklist.appendChild(card);
+     checklist.appendChild(learnCard(st,it,p,practice));
     });
    });
   });
-  if(!practice){
-
-   m.insertBefore(studyHighlighter(checklist,p),checklist);
-  }
  }
  else{m.appendChild(el('p',{class:'small muted',text:'Catatan pribadi untuk stase ini (tersimpan lokal, ikut dalam backup JSON).'}));var ta=el('textarea',{style:'min-height:260px'});ta.value=p.notes||'';ta.addEventListener('input',function(){p.notes=ta.value;save();});m.appendChild(ta);}
 }
@@ -3807,31 +3662,7 @@ function setupTheme(){
   try{localStorage.setItem('osce-kfr-theme',dark?'dark':'light');}catch(error){}
  });
 }
-function setupStudyToolbarScroll(main){
- var previousTop=Math.max(0,main.scrollTop);
- var direction=0,distance=0;
- main.addEventListener('scroll',function(){
-  var top=Math.max(0,main.scrollTop);
-  var delta=top-previousTop;
-  previousTop=top;
-  var toolbar=main.querySelector('.study-tools');
-  if(!toolbar||top<=0){
-   distance=0;
-   if(toolbar)toolbar.classList.remove('is-scrolled-away');
-   return;
-  }
-  if(!delta)return;
-  var nextDirection=Math.sign(delta);
-  if(nextDirection!==direction)distance=0;
-  direction=nextDirection;
-  distance+=Math.abs(delta);
-  if(distance<12)return;
-  toolbar.classList.toggle('is-scrolled-away',direction>0);
- });
-}
-
 function boot(){setupTheme();renderSide();render();renderStorageBadge();
- setupStudyToolbarScroll($('.main'));
  $('.main').addEventListener('scroll',function(){$('.top').classList.toggle('scrolled',this.scrollTop>40);},{passive:true});
  $('.main').addEventListener('click',function(){$('.side').classList.remove('open');});
  window.addEventListener('online',renderStorageBadge);window.addEventListener('offline',renderStorageBadge);

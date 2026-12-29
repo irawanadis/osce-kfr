@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- OSCE KFR: a patient striding out, one leg on a mint prosthesis, in front of a sun ringed by goniometer marks -->
+<defs><linearGradient id="b" x2=".35" y2="1"><stop stop-color="#5a2a7c"/><stop offset="1" stop-color="#231033"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#ffb45e"/><stop offset=".55" stop-color="#ee5f55"/><stop offset="1" stop-color="#b0337a"/></linearGradient></defs>
+<path fill="url(#b)" d="M0 0h512v512H0z"/><circle cx="256" cy="262" r="158" fill="url(#s)"/>
+<g stroke="#ffd9a0" stroke-linecap="round"><path d="M78.0 262.0L44.0 262.0" stroke-width="13"/><path d="M72.5 212.8L55.1 208.2" stroke-width="8"/><path d="M91.5 167.0L75.9 158.0" stroke-width="8"/><path d="M130.1 136.1L106.1 112.1" stroke-width="13"/><path d="M161.0 97.5L152.0 81.9" stroke-width="8"/><path d="M206.8 78.5L202.2 61.1" stroke-width="8"/><path d="M256.0 84.0L256.0 50.0" stroke-width="13"/><path d="M305.2 78.5L309.8 61.1" stroke-width="8"/><path d="M351.0 97.5L360.0 81.9" stroke-width="8"/><path d="M381.9 136.1L405.9 112.1" stroke-width="13"/><path d="M420.5 167.0L436.1 158.0" stroke-width="8"/><path d="M439.5 212.8L456.9 208.2" stroke-width="8"/><path d="M434.0 262.0L468.0 262.0" stroke-width="13"/></g>
+<g transform="translate(256 262) scale(.93) translate(-256 -274)" fill="none" stroke="#fff8ee" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
+<path d="M242 300L212 372"/><path stroke="#7fe0d2" d="M206 384L142 420"/>
+<path d="M268 196L198 232L180 292" stroke-width="32"/>
+<path d="M270 200L244 298" stroke-width="58"/>
+<path d="M246 302L318 344L314 428L346 430"/>
+<path d="M270 196L334 232L376 182" stroke-width="32"/>
+<circle cx="296" cy="124" r="36" fill="#fff8ee" stroke="none"/></g></svg>
