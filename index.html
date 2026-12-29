@@ -2099,6 +2099,14 @@ STATIONS.push({"id":"DAN-033","code":"Station 118","set":"Station Tambahan","nam
 /* Not shown: the source has no clinical case for these (DAN-030: Ashworth score unreadable). Full set: repo osce-kfr-arsip. */
 var INCOMPLETE=['DAN-023','DAN-024','DAN-025','DAN-027','DAN-028','DAN-029','DAN-030','DAN-032','DAN-033'];
 STATIONS=STATIONS.filter(function(s){return INCOMPLETE.indexOf(s.id)<0;});
+/* Additional stations sit with the skill the candidate demonstrates in the main task. */
+var ADDITIONAL_TOPICS={
+ 'ADD-BRUNNSTROM-09':'Laser','DAN-001':'Short Wave Diathermy','DAN-002':'Lumbal Traction','DAN-003':'Ankle Foot Orthosis',
+ 'DAN-004':'Injection','DAN-005':'Ultrasound','DAN-006':'Milwaukee Brace','DAN-007':'Injection','DAN-008':'Ultrasound',
+ 'DAN-009':'Short Wave Diathermy','DAN-010':'Microwave Diathermy','DAN-011':'Paraffin Bath','DAN-012':'Walker','DAN-013':'Lumbal Traction',
+ 'DAN-014':'Cycle Ergometry','DAN-015':'Jewett Brace','DAN-016':'Wrist Hand Orthosis','DAN-017':'Wrist Hand Orthosis',
+ 'DAN-018':'Ankle Foot Orthosis','DAN-019':'Ankle Foot Orthosis','DAN-020':'Above Elbow Prosthesis','DAN-031':'Wheelchair'};
+STATIONS.forEach(function(s){s.category=ADDITIONAL_TOPICS[s.id]||s.category;});
 var ST={};STATIONS.forEach(function(s){ST[s.id]=s;
  s.allItems=[];s.sections.forEach(function(sec){sec.groups.forEach(function(g,gi){g.items.forEach(function(it,ii){it.key=it.stableKey||(sec.id+'|'+gi+'|'+ii);it.sec=sec.id;it.part=sec.part;it.gLabel=g.g;it.gTitle=g.t;s.allItems.push(it);});});
   sec.computedMax=0;sec.groups.forEach(function(g){g.items.forEach(function(it){if(!it.penalty)sec.computedMax+=it.b*5;});});});
@@ -2115,8 +2123,7 @@ var OSCE_GROUPS=[ ["Orthosis","Spinal Orthotics|Extremity Orthotics|Thoraco-Lumb
  ["Skrining Menelan dan Feeding","TOR BSST|Feeding Therapy".split("|")],
  ["Prosedur Respirasi","Ultrasound Nebulizer|Weaning Ventilation|Peak Flow Meter".split("|")],
  ["Taping","Taping".split("|")],
- ["Injeksi","Injection".split("|")],
- ["Station Tambahan",["Pemeriksaan Klinis"]]];
+ ["Injeksi","Injection".split("|")]];
 var groupByTopic={};
 OSCE_GROUPS.forEach(function(group){
  group[1].forEach(function(topic){groupByTopic[topic]=group[0];});
@@ -2130,19 +2137,6 @@ STATIONS.sort(function(a,b){
         a.set.localeCompare(b.set,undefined,{numeric:true});
 });
 STATIONS.forEach(function(s,i){s.order=i+1;});
-/* Keep station numbers stable when separating additional rubric groups. */
-var UNSCORED_SOURCE_STATIONS=['DAN-030','DAN-031'];
-OSCE_GROUPS[OSCE_GROUPS.length-1][0]='Station Tambahan 1';
-OSCE_GROUPS.push(['Station Tambahan 2',['Rubrik Tanpa Petunjuk Penilaian']]);
-groupByTopic['Pemeriksaan Klinis']='Station Tambahan 1';
-groupByTopic['Rubrik Tanpa Petunjuk Penilaian']='Station Tambahan 2';
-STATIONS.forEach(function(s){
- if(s.osceGroup!=='Station Tambahan')return;
- if(UNSCORED_SOURCE_STATIONS.indexOf(s.id)>=0){
-  s.category='Rubrik Tanpa Petunjuk Penilaian';
-  s.osceGroup='Station Tambahan 2';
- }else s.osceGroup='Station Tambahan 1';
-});
 
 
 /* ---------- storage ---------- */
@@ -2190,8 +2184,7 @@ var GROUP_STYLE={
  'Skrining Menelan dan Feeding':['#d9612f','<path d="M7 3h10l-1.500 18h-7zM7.500 9h9"/>'],
  'Prosedur Respirasi':['#1f7f7a','<path d="M12 4v8M12 12l-3 2M12 12l3 2M9 8c-3 1-5 5-5 10 0 2 5 2 5-1zM15 8c3 1 5 5 5 10 0 2-5 2-5-1z"/>'],
  'Taping':['#b03a7c','<rect x="2.500" y="8" width="19" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M11 11h.01M13 13h.01M13 10.500h.01M11 13.500h.01"/>'],
- 'Injeksi':['#c9414f','<path d="M14 4l6 6M17 7l-9 9-3 3M8 10l6 6M11 7l6 6M5 19l-2 2"/>'],
- 'Station Tambahan 1':['#7d6686','<path d="M12 5v14M5 12h14"/>'],'Station Tambahan 2':['#96603f','<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/>']};
+ 'Injeksi':['#c9414f','<path d="M14 4l6 6M17 7l-9 9-3 3M8 10l6 6M11 7l6 6M5 19l-2 2"/>']};
 function tile(color,svg){return el('span',{class:'tile',style:'--c:'+color},[el('span',{class:'ic','aria-hidden':'true',html:'<svg viewBox="0 0 24 24">'+svg+'</svg>'})]);}
 var TABS=[['dash','Dashboard'],['all','Stations'],['learn','Learn'],['exam','Exam'],['results','Results']];
 var cur={view:'dash',learnSt:STATIONS[0].id,learnTab:'case',examSt:STATIONS[0].id,page:0,showAll:false,resCand:'',trendSt:''};
